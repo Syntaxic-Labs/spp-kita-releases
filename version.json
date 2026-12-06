@@ -1,0 +1,11 @@
+{
+  "versi": "1.0.0",
+  "tanggal": "2026-12-06",
+  "catatan": "- Rilis pertama.\n- Pencatatan pembayaran, tagihan, kuitansi (A5/thermal), laporan, dan kirim pengingat lewat WhatsApp. Semua berjalan offline.\n- Naik kelas massal per rombel, dengan kelas tujuan dibuat otomatis.\n- Ukuran tampilan bisa diatur di Pengaturan → Tampilan, atau dengan Ctrl − / Ctrl =.\n- Backup otomatis harian, saat aplikasi ditutup, dan sebelum update.\n- Pemberitahuan versi baru di Dashboard.\n- Lupa PIN admin tanpa kode pemulihan bisa dibantu penjual lewat Kode Reset.",
+  "penting": false,
+  "unduh": {
+    "Windows": "https://github.com/Syntaxic-Labs/spp-kita-releases/releases/download/v1.0.0/SPPKita-Setup-1.0.0.exe",
+    "Linux": "https://github.com/Syntaxic-Labs/spp-kita-releases/releases/download/v1.0.0/sppkita_1.0.0_amd64.deb",
+    "default": "https://github.com/Syntaxic-Labs/spp-kita-releases/releases/tag/v1.0.0"
+  }
+}
