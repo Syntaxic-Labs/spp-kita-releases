@@ -61,7 +61,7 @@ Klik **Lihat → Unduh Update**, tutup aplikasi, lalu jalankan installer yang ba
 Data, lisensi, dan backup tetap aman, dan aplikasi otomatis membuat backup sebelum memperbarui data.
 
 ## Lisensi
-Aplikasi bisa dicoba **4 hari** dengan maksimal **30 siswa**. Selama masa coba, kuitansi bertanda TRIAL.
+Aplikasi bisa dicoba **14 hari** dengan maksimal **30 siswa**. Selama masa coba, kuitansi bertanda TRIAL.
 Setelah masa coba habis, aplikasi hanya menampilkan halaman lisensi, tapi data tetap aman dan tetap bisa di-backup.
 
 Untuk aktivasi, buka **Pengaturan → Aktivasi Lisensi**, kirim **Kode Perangkat** ke penjual lewat tombol WhatsApp,

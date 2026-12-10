@@ -2,6 +2,9 @@
 
 Aplikasi pencatatan pembayaran sekolah (SPP, uang gedung, seragam, dll.) yang bekerja **offline** di komputer sekolah.
 
+**🌐 [Halaman produk & demo](https://syntaxic-labs.github.io/spp-kita-releases/)**: lihat fitur, harga, dan
+**[coba langsung di browser](https://syntaxic-labs.github.io/spp-kita-releases/demo/)** tanpa install.
+
 ## Unduh
 
 Buka **[Rilis terbaru](../../releases/latest)**, lalu pilih file sesuai komputer Anda:
@@ -10,7 +13,6 @@ Buka **[Rilis terbaru](../../releases/latest)**, lalu pilih file sesuai komputer
 |---|---|
 | Windows 10/11 | `SPPKita-Setup-x.y.z.exe` |
 | Linux (Ubuntu/Debian) | `sppkita_x.y.z_amd64.deb` atau `.AppImage` |
-| macOS | `SPPKita-x.y.z.dmg` (jika tersedia) |
 
 ## Cara pasang (Windows)
 
