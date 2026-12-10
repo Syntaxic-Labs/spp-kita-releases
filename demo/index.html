@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/spp-kita-releases/demo/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Coba SPP Kita - aplikasi pencatatan pembayaran sekolah. Versi demo, langsung dari browser.">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SPP Kita">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>SPP Kita - Demo Aplikasi Pembayaran Sekolah</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <!-- Layar memuat: demo ~14 MB, di HP/internet lambat bisa >10 detik. Hilang saat frame pertama Flutter tampil. -->
+  <div id="memuat" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       gap:18px;background:#f4faf9;font-family:Inter,'Segoe UI',Roboto,sans-serif;color:#10302d;z-index:9999;text-align:center;padding:24px">
+    <div style="width:64px;height:64px;border-radius:18px;background:#0f766e;color:#fff;font-weight:800;font-size:18px;
+         display:flex;align-items:center;justify-content:center">SPP</div>
+    <div style="font-size:22px;font-weight:700">Memuat demo SPP Kita…</div>
+    <div style="width:220px;height:6px;border-radius:6px;background:#dbe6e4;overflow:hidden">
+      <div style="width:40%;height:100%;background:#0f766e;border-radius:6px;animation:jalan 1.2s ease-in-out infinite"></div>
+    </div>
+    <div style="font-size:15px;color:#5b6b69;max-width:340px">Pertama kali bisa 10–30 detik, tergantung kecepatan internet.
+      Data contoh sudah terisi, silakan dicoba bebas.</div>
+  </div>
+  <style>@keyframes jalan{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}</style>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('memuat');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

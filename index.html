@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPP Kita: Aplikasi Pembayaran Sekolah Offline</title>
+<meta name="description" content="Catat SPP, cetak kuitansi, pantau tunggakan, dan kirim pengingat WhatsApp. Jalan offline di komputer sekolah. Coba gratis 14 hari, lisensi Rp300.000 sekali bayar.">
+<meta property="og:title" content="SPP Kita: Aplikasi Pembayaran Sekolah Offline">
+<meta property="og:description" content="Catat SPP, cetak kuitansi, pantau tunggakan, kirim pengingat WhatsApp. Tanpa internet. Coba gratis, langsung di browser.">
+<meta property="og:image" content="img/dashboard.jpg">
+<meta property="og:type" content="website">
+<style>
+:root { --p: #0f766e; --p-dark: #0b534d; --p-soft: #e6f4f2; --ink: #10302d; --mute: #5b6b69; --line: #dbe6e4; --gold: #ffd166; --wa: #25d366; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif; color: var(--ink); line-height: 1.6; font-size: 17px; background: #fff; }
+a { color: var(--p); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+.logo i { width: 36px; height: 36px; border-radius: 10px; background: var(--p); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+nav a { margin-left: 22px; text-decoration: none; color: var(--mute); font-weight: 500; font-size: 15px; }
+nav a.cta { color: #fff; background: var(--p); padding: 9px 16px; border-radius: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 12px; font-weight: 700; font-size: 17px; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--gold); color: #3d2a00; }
+.btn.light { background: #fff; color: var(--p-dark); }
+.btn.ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn.green { background: var(--p); color: #fff; }
+.btn.wa { background: var(--wa); color: #fff; }
+.btn.outline { border-color: var(--p); color: var(--p); background: #fff; }
+.hero { background: linear-gradient(155deg, #13877d 0%, #0f6b63 60%, #0b534d 100%); color: #fff; padding: 64px 0 0; overflow: hidden; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; letter-spacing: -1px; margin: 0 0 18px; max-width: 780px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p.lead { font-size: clamp(18px, 2.2vw, 21px); opacity: .93; max-width: 680px; margin: 0 0 30px; }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.hero .note { font-size: 14px; opacity: .85; }
+.hero .shot { margin: 46px auto -6px; max-width: 1000px; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 -10px 50px rgba(0,0,0,.3); border: 5px solid rgba(255,255,255,.25); border-bottom: 0; }
+.hero .shot img { width: 100%; display: block; }
+section { padding: 72px 0; scroll-margin-top: 64px; }
+section.alt { background: #f4faf9; }
+h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.5px; }
+.sub { color: var(--mute); font-size: 18px; margin: 0 0 36px; max-width: 720px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; background: #fff; }
+.card .ic { font-size: 28px; }
+.card h3 { margin: 8px 0 6px; font-size: 19px; }
+.card p { margin: 0; color: var(--mute); font-size: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; margin-bottom: 64px; }
+.row:last-child { margin-bottom: 0; }
+.row.rev { grid-template-columns: 1.25fr 1fr; }
+.row.rev .txt { order: 2; }
+.row img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(16,48,45,.13); display: block; }
+.row h3 { font-size: 26px; margin: 0 0 10px; line-height: 1.2; }
+.row ul { padding-left: 0; list-style: none; margin: 14px 0 0; }
+.row li { padding-left: 30px; position: relative; margin-bottom: 8px; }
+.row li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--p); font-weight: 800; }
+.kbd { font-family: ui-monospace, Consolas, monospace; font-size: 14px; border: 1px solid #b9c7c5; border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; background: #fff; }
+.price { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: stretch; }
+.pcard { border-radius: 20px; padding: 32px; }
+.pcard.main { background: linear-gradient(155deg, #13877d, #0b534d); color: #fff; }
+.pcard.main .amt { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; color: var(--gold); line-height: 1; margin: 10px 0 4px; }
+.pcard.main ul { list-style: none; padding: 0; margin: 22px 0 26px; }
+.pcard.main li { padding-left: 30px; position: relative; margin-bottom: 9px; }
+.pcard.main li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+.pcard.trial { border: 2px dashed var(--p); background: #fff; }
+.pcard.trial .amt { font-size: 40px; font-weight: 800; color: var(--p); margin: 8px 0; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; }
+.steps li::before { content: counter(s); display: flex; width: 38px; height: 38px; border-radius: 50%; background: var(--p); color: #fff; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 12px; }
+.steps b { display: block; margin-bottom: 4px; }
+.steps span { color: var(--mute); font-size: 15px; }
+.dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
+.dl .card h3 { display: flex; justify-content: space-between; align-items: baseline; }
+.dl .card h3 small { font-weight: 500; color: var(--mute); font-size: 14px; }
+.dl .card .btn { margin-top: 16px; }
+.warn { margin-top: 22px; background: #fff7e6; border: 1px solid #f3d9a4; border-radius: 14px; padding: 18px 20px; font-size: 16px; }
+.warn b { color: #8a5a00; }
+.mobile-note { display: none; margin-top: 14px; background: var(--p-soft); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+details { border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; background: #fff; }
+details summary { font-weight: 600; cursor: pointer; font-size: 17px; }
+details p { margin: 10px 0 2px; color: var(--mute); }
+.final { background: linear-gradient(155deg, #13877d, #0b534d); color: #fff; text-align: center; }
+.final .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+footer { padding: 28px 0; color: var(--mute); font-size: 14px; text-align: center; }
+.float-wa { position: fixed; right: 18px; bottom: 18px; z-index: 20; background: var(--wa); color: #fff; border-radius: 40px; padding: 13px 20px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+@media (max-width: 860px) {
+  nav a:not(.cta) { display: none; }
+  .grid3, .steps, .dl, .price { grid-template-columns: 1fr; }
+  .row, .row.rev { grid-template-columns: 1fr; gap: 22px; }
+  .row.rev .txt { order: 0; }
+  section { padding: 54px 0; }
+  .mobile-note { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i>SPP</i>SPP Kita</a>
+    <nav>
+      <a href="#fitur">Fitur</a>
+      <a href="#harga">Harga</a>
+      <a href="#tanya">Tanya Jawab</a>
+      <a class="cta" href="#unduh">Download Gratis</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Catat SPP <em>tanpa ribet,</em><br>tanpa internet.</h1>
+    <p class="lead">Aplikasi pembayaran sekolah untuk bendahara SD, SMP, SMA, madrasah, TK, dan pesantren.
+      Terima pembayaran, cetak kuitansi, pantau tunggakan, dan kirim pengingat WhatsApp, semuanya di komputer sekolah.</p>
+    <div class="btns">
+      <a class="btn primary" href="demo/" target="_blank" rel="noopener">▶ Coba Langsung di Browser</a>
+      <a class="btn ghost" href="#unduh">⬇ Download Gratis</a>
+    </div>
+    <div class="note">Coba di browser tanpa install, tanpa daftar. Versi komputer gratis 14 hari.</div>
+    <div class="shot"><img src="img/dashboard.jpg" alt="Dashboard SPP Kita: ringkasan penerimaan dan tunggakan per kelas" width="1280" height="760"></div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="wrap">
+    <h2>Semua kebutuhan bendahara, dalam satu aplikasi</h2>
+    <p class="sub">Dibuat untuk bendahara yang ingin pembukuan rapi tanpa harus jago komputer.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">💳</div><h3>Terima pembayaran cepat</h3><p>Cari siswa, centang tagihan, simpan. Kuitansi bernomor langsung tercetak. Bisa cicilan.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Tagihan otomatis</h3><p>SPP satu bulan untuk semua kelas dibuat sekali klik, dan tidak pernah dobel.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Laporan siap cetak</h3><p>Penerimaan harian/bulanan dan tunggakan per kelas. Cetak PDF atau simpan Excel.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Pengingat WhatsApp</h3><p>Pesan tagihan untuk wali sudah terisi lengkap. Tinggal klik, lalu kirim.</p></div>
+      <div class="card"><div class="ic">🏷️</div><h3>Tarif &amp; potongan</h3><p>Tarif beda per kelas atau tingkat. Potongan untuk yatim, anak guru, beasiswa.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Data aman</h3><p>Tersimpan di komputer sekolah sendiri. Backup otomatis harian, login PIN per petugas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="row">
+      <div class="txt">
+        <h3>Terima pembayaran dalam hitungan detik</h3>
+        <p>Tekan <span class="kbd">F2</span>, ketik nama siswa, centang tagihan yang dibayar, lalu <span class="kbd">F9</span>. Selesai.</p>
+        <ul>
+          <li>Semua tagihan yang belum lunas langsung tampil</li>
+          <li>Bayar sebagian? Ubah nominalnya, sisanya tetap tercatat</li>
+          <li>Hitung kembalian otomatis</li>
+        </ul>
+      </div>
+      <img src="img/bayar.jpg" alt="Layar Terima Pembayaran" loading="lazy" width="1280" height="760">
+    </div>
+    <div class="row rev">
+      <div class="txt">
+        <h3>Kuitansi rapi, cetak atau kirim WA</h3>
+        <p>Nomor kuitansi berurutan otomatis, lengkap dengan nama sekolah dan petugas.</p>
+        <ul>
+          <li>Printer biasa A4/A5 atau printer kasir thermal 58/80 mm</li>
+          <li>Tanpa printer? Simpan PDF</li>
+          <li>Kirim kuitansi ke wali lewat WhatsApp</li>
+        </ul>
+      </div>
+      <img src="img/kuitansi.jpg" alt="Kuitansi pembayaran" loading="lazy" width="1280" height="760">
+    </div>
+    <div class="row">
+      <div class="txt">
+        <h3>"Kelas 8 yang belum bayar siapa saja?"</h3>
+        <p>Pertanyaan kepala sekolah ini kini terjawab dalam satu klik.</p>
+        <ul>
+          <li>Tunggakan per kelas dan per siswa, lengkap nominalnya</li>
+          <li>Kirim pengingat ke wali satu per satu lewat WhatsApp</li>
+          <li>Cetak atau ekspor ke Excel untuk rapat</li>
+        </ul>
+      </div>
+      <img src="img/tunggakan.jpg" alt="Laporan tunggakan per kelas" loading="lazy" width="1280" height="760">
+    </div>
+    <div class="row rev">
+      <div class="txt">
+        <h3>Kartu pembayaran setiap siswa</h3>
+        <p>Lihat bulan mana yang sudah lunas, sebagian, atau belum bayar, tanpa membuka buku kas.</p>
+        <ul>
+          <li>Riwayat pembayaran dan kelas per tahun ajaran</li>
+          <li>Cetak kartu untuk diberikan ke wali</li>
+        </ul>
+      </div>
+      <img src="img/kartu-siswa.jpg" alt="Kartu pembayaran siswa" loading="lazy" width="1280" height="760">
+    </div>
+    <div class="row">
+      <div class="txt">
+        <h3>Tahun ajaran baru? Naik kelas sekali klik</h3>
+        <p>Setiap rombel naik utuh: 7A → 8A, 7B → 8B. Kelas tertinggi otomatis lulus. Tunggakan lama tetap tercatat.</p>
+        <ul>
+          <li>Import data siswa baru dari Excel</li>
+          <li>Beberapa petugas, masing-masing dengan PIN sendiri</li>
+        </ul>
+      </div>
+      <img src="img/naik-kelas.jpg" alt="Naik kelas massal" loading="lazy" width="1280" height="760">
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <h2>Harga sederhana, tanpa langganan</h2>
+    <p class="sub">Bayar sekali, pakai terus. Update versi baru gratis.</p>
+    <div class="price">
+      <div class="pcard main">
+        <div style="font-weight:600; opacity:.9">Lisensi SPP Kita</div>
+        <div class="amt">Rp300.000</div>
+        <div style="opacity:.9">sekali bayar · per komputer</div>
+        <ul>
+          <li>Semua fitur, tanpa batas jumlah siswa</li>
+          <li>Update versi baru gratis</li>
+          <li>Tanpa biaya bulanan atau tahunan</li>
+          <li>Data uji coba tetap ada setelah aktivasi</li>
+          <li>Bantuan lewat WhatsApp</li>
+        </ul>
+        <a class="btn primary" data-wa="Halo, saya mau beli lisensi SPP Kita (Rp300.000)." href="https://wa.me/6285945188129">Beli Lisensi via WhatsApp</a>
+      </div>
+      <div class="pcard trial">
+        <div style="font-weight:600">Uji coba</div>
+        <div class="amt">Gratis</div>
+        <p style="margin:0 0 18px; color:var(--mute)">14 hari, maksimal 30 siswa, semua fitur. Tanpa daftar, tanpa kartu kredit.
+          Cocok untuk mencoba dengan satu atau dua kelas dulu.</p>
+        <a class="btn green" href="#unduh">⬇ Download Gratis</a>
+        <p style="margin:18px 0 0; color:var(--mute); font-size:15px">Atau lihat dulu tanpa install:
+          <a href="demo/" target="_blank" rel="noopener">coba di browser</a> dengan data contoh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="unduh">
+  <div class="wrap">
+    <h2>Download &amp; mulai dalam 5 menit</h2>
+    <p class="sub">Versi terbaru: <b id="versi">-</b>. Data sekolah tersimpan di komputer Anda, tidak dikirim ke mana pun.</p>
+    <div class="dl">
+      <div class="card">
+        <h3>Windows <small>10 / 11, 64-bit</small></h3>
+        <p>Installer biasa. Klik dua kali, ikuti petunjuk sampai selesai.</p>
+        <a class="btn green" id="dl-win" href="https://github.com/Syntaxic-Labs/spp-kita-releases/releases/latest">⬇ Download untuk Windows</a>
+      </div>
+      <div class="card">
+        <h3>Linux <small>Ubuntu, Mint, Zorin</small></h3>
+        <p>Paket .deb, atau AppImage untuk distro lain.</p>
+        <a class="btn outline" id="dl-linux" href="https://github.com/Syntaxic-Labs/spp-kita-releases/releases/latest">⬇ Download untuk Linux</a>
+      </div>
+    </div>
+    <div class="mobile-note">📱 Sedang membuka dari HP? Aplikasi dipasang di <b>laptop/PC</b>. Kirim link halaman ini ke WhatsApp Anda, lalu buka dari komputer sekolah.
+      Atau <a href="demo/" target="_blank" rel="noopener">coba dulu di browser HP</a>.</div>
+    <div class="warn"><b>Muncul layar biru "Windows protected your PC"?</b><br>
+      Itu peringatan biasa dari Windows untuk aplikasi yang baru diunduh. Klik <b>More info</b> (Info selengkapnya), lalu <b>Run anyway</b> (Tetap jalankan).</div>
+    <h3 style="margin:44px 0 16px; font-size:22px">Langkahnya</h3>
+    <ol class="steps">
+      <li><b>Download &amp; install</b><span>Pilih file sesuai komputer Anda.</span></li>
+      <li><b>Isi profil sekolah</b><span>Nama sekolah, kelas, jenis tagihan, dan PIN admin.</span></li>
+      <li><b>Masukkan siswa</b><span>Satu per satu, atau import dari Excel.</span></li>
+      <li><b>Mulai terima pembayaran</b><span>Cocok? Aktivasi lisensi lewat WhatsApp.</span></li>
+    </ol>
+    <p style="margin-top:26px; color:var(--mute)">Butuh panduan lengkap? Baca <a href="https://github.com/Syntaxic-Labs/spp-kita-releases/blob/main/PANDUAN.md" target="_blank" rel="noopener">Panduan Pengguna</a>,
+      atau minta buku panduan PDF lewat <a data-wa="Halo, boleh minta buku panduan SPP Kita?" href="https://wa.me/6285945188129">WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section id="tanya">
+  <div class="wrap" style="max-width:860px">
+    <h2>Tanya jawab</h2>
+    <p class="sub">Belum ketemu jawabannya? Tanya langsung lewat WhatsApp.</p>
+    <details><summary>Apakah harus tersambung internet?</summary>
+      <p>Tidak. Semua pencatatan berjalan offline. Internet hanya dipakai untuk membuka WhatsApp dan menerima info update.</p></details>
+    <details><summary>Data sekolah disimpan di mana? Aman?</summary>
+      <p>Di komputer sekolah sendiri, tidak di server kami. Aplikasi membuat backup otomatis setiap hari dan mengingatkan Anda untuk backup ke flashdisk atau Google Drive seminggu sekali.</p></details>
+    <details><summary>Kalau komputernya rusak, datanya hilang?</summary>
+      <p>Tidak, selama ada backup di flashdisk/Google Drive. Pasang SPP Kita di komputer baru, pilih file backup, dan semua data kembali. Lisensi dipindahkan dengan mengirim Kode Perangkat komputer baru lewat WhatsApp.</p></details>
+    <details><summary>Bisa dipakai lebih dari satu petugas?</summary>
+      <p>Bisa. Setiap petugas punya akun dan PIN sendiri, dan kuitansi mencatat siapa yang menerima pembayaran. Data ada di satu komputer, jadi petugas memakai komputer yang sama secara bergantian.</p></details>
+    <details><summary>Wali membayar sebagian, bagaimana?</summary>
+      <p>Ubah nominal bayar saat menerima pembayaran. Sisanya tetap tercatat sebagai tunggakan dan muncul lagi di pembayaran berikutnya.</p></details>
+    <details><summary>Bagaimana cara beli lisensi?</summary>
+      <p>Buka menu Aktivasi Lisensi di aplikasi, klik tombol WhatsApp untuk mengirim Kode Perangkat, lalu lakukan pembayaran. Kode lisensi dikirim lewat chat dan tinggal ditempel. Data selama uji coba tetap ada.</p></details>
+    <details><summary>Lupa PIN, bagaimana?</summary>
+      <p>Gunakan Kode Pemulihan yang dicetak saat pertama memasang aplikasi. Jika kertasnya hilang, kami bisa membantu reset PIN lewat WhatsApp tanpa melihat data sekolah Anda.</p></details>
+    <details><summary>Komputer saya pakai Windows 7 / 32-bit, bisa?</summary>
+      <p>Belum. SPP Kita membutuhkan Windows 10/11 64-bit atau Linux 64-bit, RAM 4 GB.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 style="color:#fff">Rapikan pembukuan SPP mulai bulan ini</h2>
+    <p style="opacity:.92; font-size:19px; margin:0">Coba di browser sekarang, atau download gratis untuk komputer sekolah.</p>
+    <div class="btns">
+      <a class="btn primary" href="demo/" target="_blank" rel="noopener">▶ Coba di Browser</a>
+      <a class="btn light" href="#unduh">⬇ Download Gratis</a>
+      <a class="btn wa" data-wa="Halo, saya tertarik dengan SPP Kita." href="https://wa.me/6285945188129">💬 Tanya via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">SPP Kita · Syntaxic Labs · WhatsApp 0859-4518-8129</div>
+</footer>
+
+<a class="float-wa" data-wa="Halo, saya tertarik dengan SPP Kita." href="https://wa.me/6285945188129">💬 WhatsApp</a>
+
+<script>
+// Pesan WhatsApp terisi otomatis (menandai bahwa calon pembeli datang dari website).
+document.querySelectorAll('a[data-wa]').forEach(function (a) {
+  a.href = 'https://wa.me/6285945188129?text=' + encodeURIComponent(a.dataset.wa + ' (dari website)');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+// Versi & link unduh langsung dari version.json (diperbarui setiap rilis). Gagal → tetap ke halaman rilis.
+fetch('https://raw.githubusercontent.com/Syntaxic-Labs/spp-kita-releases/main/version.json', { cache: 'no-store' })
+  .then(function (r) { return r.json(); })
+  .then(function (v) {
+    document.getElementById('versi').textContent = v.versi;
+    if (v.unduh && v.unduh.Windows) document.getElementById('dl-win').href = v.unduh.Windows;
+    if (v.unduh && v.unduh.Linux) document.getElementById('dl-linux').href = v.unduh.Linux;
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
